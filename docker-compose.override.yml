@@ -1,0 +1,14 @@
+services:
+  embed-server:
+    build: ../../rag_setup
+    container_name: rag-embed-server
+    restart: unless-stopped
+    networks:
+      - ragflow
+
+  ragflow-cpu:
+    environment:
+      - EMBEDDING_ENDPOINT=http://embed-server:8000/v1/embeddings
+      - RERANK_ENDPOINT=http://embed-server:8000/v1/rerank
+    networks:
+      - ragflow
